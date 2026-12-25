@@ -1,8 +1,9 @@
 {%- assign list = site.categories[include.category] -%}
+{%- if include.category == "writing" -%}{%- assign led = "purple" -%}{%- else -%}{%- assign led = "green" -%}{%- endif -%}
 {%- if list and list.size > 0 -%}
 <ul class="posts{% if include.limit %} posts-home{% endif %}">
 {%- for post in list limit: include.limit -%}
-<li><a class="post-row" href="{{ post.url }}">{% if post.thumbnail %}<img src="{{ post.thumbnail }}" alt="">{% endif %}<span class="post-text"><span class="post-name">{{ post.title | escape }}</span>{% if post.summary %}<span class="post-summary">{{ post.summary | escape }}</span>{% endif %}<span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span></span></a></li>
+<li><a class="post-row" href="{{ post.url }}">{% if include.limit %}<span class="led {{ include.category }}" aria-hidden="true"><img src="/images/led-off.png" alt=""><img class="on" src="/images/led-on-{{ led }}.png" alt=""></span>{% elsif post.thumbnail %}<img src="{{ post.thumbnail }}" alt="">{% endif %}<span class="post-text"><span class="post-name">{{ post.title | escape }}</span>{% if post.summary %}<span class="post-summary">{{ post.summary | escape }}</span>{% endif %}<span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span></span></a></li>
 {%- endfor -%}
 </ul>
 {%- else -%}

@@ -1,4 +1,8 @@
-{%- assign pin = site.posts | where: "pinned", true | first -%}
-{%- if pin -%}
-<a id="pinned-post" class="pinned" href="{{ pin.url }}"><span class="pinned-label"><span class="pinned-led" aria-hidden="true"></span>pinned</span>{% if pin.thumbnail %}<img src="{{ pin.thumbnail }}" alt="{{ pin.thumbnail_alt | escape }}">{% endif %}<span class="pinned-name">{{ pin.title | escape }}</span>{% if pin.summary %}<span class="pinned-summary">{{ pin.summary | escape }}</span>{% endif %}<span class="pinned-more">read it →</span></a>
+{%- assign pins = site.posts | where: "pinned", true -%}
+{%- if pins.size > 0 -%}
+<div id="pinned-post" class="pinned-list">
+{%- for pin in pins limit: 3 -%}
+<a class="pinned" href="{{ pin.url }}">{% if pin.thumbnail %}<img src="{{ pin.thumbnail }}" alt="{{ pin.thumbnail_alt | escape }}">{% endif %}<span class="pinned-text"><span class="pinned-label"><span class="led pin" aria-hidden="true"><img src="/images/led-off.png" alt=""><img class="on" src="/images/led-on-orange.png" alt=""></span>pinned · {{ pin.category }}</span><span class="pinned-name">{{ pin.title | escape }}</span></span></a>
+{%- endfor -%}
+</div>
 {%- endif -%}

@@ -3,8 +3,8 @@ title: I made my website
 category: projects
 date: 2026-12-25
 summary: A place for both halves of me, the writing and the building.
-thumbnail: /images/posts/i-made-my-website/thumbnail.png
-thumbnail_alt: The gadget on my homepage, with labels for the screen, ESP32, speaker and buttons
+thumbnail: /images/posts/i-made-my-website/thumbnail-plain.png
+thumbnail_alt: The clear gadget on my homepage
 show_thumbnail_in_post: false
 pinned: true
 ---

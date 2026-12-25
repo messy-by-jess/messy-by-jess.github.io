@@ -6,7 +6,7 @@ description: Add, check, preview and publish projects or writing posts on this s
 Never push without showing a preview and getting the owner's OK for that push.
 
 ## Add a post
-1. Get the text, and whether it goes under `projects` or `writing`. Ask if it should be pinned. The newest pinned post shows on the homepage.
+1. Get the text, and whether it goes under `projects` or `writing`. Ask if it should be pinned. The homepage shows up to three pinned posts, newest first.
 2. Always ask which picture to use for the thumbnail, for both categories. Do not choose one without asking. By default, remove its background. Use the picture with its background only if the owner asks.
 3. Start from `post-template.md` in this folder. Save as `_posts/YYYY-MM-DD-short-name.md`. Unfinished posts go in `_drafts/short-name.md`, which git ignores.
 4. Make images with the script, which also leaves out photo location data:

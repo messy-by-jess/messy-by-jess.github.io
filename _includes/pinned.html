@@ -1,0 +1,4 @@
+{%- assign pin = site.posts | where: "pinned", true | first -%}
+{%- if pin -%}
+<a id="pinned-post" class="pinned" href="{{ pin.url }}"><span class="pinned-label"><span class="pinned-led" aria-hidden="true"></span>pinned</span>{% if pin.thumbnail %}<img src="{{ pin.thumbnail }}" alt="{{ pin.thumbnail_alt | escape }}">{% endif %}<span class="pinned-name">{{ pin.title | escape }}</span>{% if pin.summary %}<span class="pinned-summary">{{ pin.summary | escape }}</span>{% endif %}<span class="pinned-more">read it →</span></a>
+{%- endif -%}

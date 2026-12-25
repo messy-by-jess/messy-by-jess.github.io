@@ -1,0 +1,8 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.DS_Store
+# Unfinished posts stay on this computer
+_drafts/
+# Sample pictures used only for local previews
+images/posts/sample-*

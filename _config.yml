@@ -1,0 +1,9 @@
+title: messy-by-jess
+description: jess, technical writer by day, electronics maker by night.
+url: https://messy-by-jess.github.io
+permalink: /:categories/:title.html
+# Publish posts dated "today" even when GitHub's clock is still on yesterday
+future: true
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}

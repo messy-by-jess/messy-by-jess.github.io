@@ -1,0 +1,7 @@
+---
+layout: page
+---
+<article class="post"><h1 class="page-title">{{ page.title | escape }}</h1><p class="post-date">{{ page.date | date: "%Y-%m-%d" }}</p>{% if page.thumbnail and page.show_thumbnail_in_post != false %}<img class="post-hero" src="{{ page.thumbnail }}" alt="{{ page.thumbnail_alt | escape }}">{% endif %}
+<div class="post-body">
+{{ content }}
+</div></article>

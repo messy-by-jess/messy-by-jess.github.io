@@ -113,7 +113,7 @@ html.home{min-height:100%;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 6
 html.home body{zoom:1!important}
 .m-root{width:100%!important;height:auto!important;display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:40px}
 .m-root>*{flex:none}
-.m-root>svg,.m-root>#about,.m-root>#pinned,.m-root>#projects,.m-root>#writing{display:none}
+.m-root>svg,.m-root>#pinned,.m-root>#projects,.m-root>#writing{display:none}
 .m-nav{order:1;position:static!important;width:auto!important;margin:0 20px;padding-top:14px}
 .m-nav nav{flex-wrap:wrap;height:auto!important;padding:0 0 6px!important;column-gap:26px!important;row-gap:4px!important}
 .m-nav nav>a:first-child{flex:0 0 100%!important}

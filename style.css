@@ -118,21 +118,28 @@ html.home body{zoom:1!important}
 .m-nav nav{flex-wrap:wrap;height:auto!important;padding:0 0 6px!important;column-gap:26px!important;row-gap:4px!important}
 .m-nav nav>a:first-child{flex:0 0 100%!important}
 .m-nav nav>a[target]{display:none!important}
-.m-dev{order:2;position:relative!important;top:0!important;left:0!important;width:100%!important;height:calc(var(--s)*730px)!important;scale:none!important}
+.m-dev{order:2;margin-top:12px;position:relative!important;top:0!important;left:0!important;width:100%!important;height:calc(var(--s)*730px)!important;scale:none!important}
 .m-dev>.m-stage{position:absolute;left:50%;top:0;transform-origin:0 0;transform:scale(var(--s)) translate(-392px,-148px)}
-.pinned-list{order:3;position:static!important;width:auto!important;margin:8px 20px 0}
+.pinned-list{order:3;position:static!important;width:auto!important;margin:24px 20px 0}
 .pinned{min-height:120px;gap:18px;border-top:1px solid rgba(23,48,63,.16)}
 .pinned>img{flex-basis:72px;width:72px}
-.m-projects,.m-writing{position:static!important;width:auto!important;margin:36px 20px 0}
+.m-projects,.m-writing{position:static!important;width:auto!important;margin:44px 20px 0}
 .m-projects{order:4}
 .m-writing{order:5}
 .posts-home .post-row{height:auto!important;padding:14px 0!important}
 .posts-home .post-summary{white-space:normal!important}
-.m-foot{order:6;position:static!important;margin:40px 20px 0!important;display:flex;flex-wrap:wrap;gap:6px 22px}
+.m-foot{order:6;position:static!important;margin:44px 20px 0!important;display:flex;flex-wrap:wrap;gap:6px 22px}
 .m-foot .m-ext{text-decoration:underline;text-underline-offset:4px}
 .m-ext{min-height:44px;display:inline-flex;align-items:center}
 .m-top{width:64px!important;right:12px!important;bottom:10px!important}
 .m-top img{width:38px!important}
+.m-nav nav>a{font-size:15px!important}
+.m-nav nav>a:first-child{font-size:19px!important}
+.m-root h2{font-size:19px!important}
+.m-writing>p{font-size:14px!important}
+.m-root .pinned-name{font-size:16px}
+.m-root .post-name{font-size:15px}
+.m-root .all-link{font-size:14px}
 }
 @media (min-width:701px){
 .m-ext{display:none}

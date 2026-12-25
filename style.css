@@ -145,3 +145,42 @@ html.home body{zoom:1!important}
 .m-ext{display:none}
 .m-stage{display:contents}
 }
+
+/* Phone layout for the projects, writing, about and post pages */
+@media (max-width:700px){
+html body{zoom:1!important}
+.page{min-height:100vh}
+.page-inner{padding:14px 20px 40px}
+.page-nav{flex-wrap:wrap;height:auto;padding:0 0 6px;gap:4px 26px}
+.page-brand{flex:0 0 100%;font-size:19px}
+.page-link{font-size:15px}
+.page-link.external{display:none}
+.page-main{padding:32px 0 0}
+.page-title{margin-bottom:10px;font-size:28px;line-height:1.25}
+.page-intro{margin-bottom:24px;font-size:14px}
+.page-soon{font-size:14px}
+.page-back{margin:44px 0 0}
+.page-back a{display:inline-flex;align-items:center;min-height:44px}
+.page-foot{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;font-size:13px}
+.page-foot .m-ext{text-decoration:underline;text-underline-offset:4px}
+.page-main .post-row{gap:14px;padding:14px 0}
+.page-main .post-row img{width:96px;height:72px}
+.page-main .post-name{font-size:15px}
+.page-main .post-summary{font-size:13px}
+.about-text{margin-top:20px}
+.about-lead{font-size:17px;line-height:1.65}
+.about-body{font-size:15px;line-height:1.7}
+.about-links{margin-top:24px;font-size:15px}
+.about-links a{display:inline-flex;align-items:center;min-height:44px}
+.post-body{font-size:15px;line-height:1.7}
+.post-body h2{margin-top:36px;font-size:20px}
+.post-body h3{margin-top:28px;font-size:17px}
+.post-body pre{padding:14px;font-size:13px}
+.post-body table{display:block;overflow-x:auto}
+.post-body .picture-grid{grid-template-columns:1fr}
+.post-body .single-picture{padding:12px}
+.post-body .no-frame{padding:0}
+}
+@media (min-width:701px){
+.page-foot{display:none}
+}

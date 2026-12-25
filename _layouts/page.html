@@ -1,10 +1,11 @@
 {%- assign section = page.section | default: page.category -%}
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>{% if page.title %}{{ page.title | escape }} | messy-by-jess{% else %}messy-by-jess | writer | maker{% endif %}</title><meta name="description" content="{{ page.summary | default: site.description | escape }}"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="/style.css?v={{ site.time | date: '%s' }}" rel="stylesheet"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% if page.title %}{{ page.title | escape }} | messy-by-jess{% else %}messy-by-jess | writer | maker{% endif %}</title><meta name="description" content="{{ page.summary | default: site.description | escape }}"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="/style.css?v={{ site.time | date: '%s' }}" rel="stylesheet"></head><body>
 <div class="page">
 <div class="page-inner"><nav aria-label="main" class="page-nav"><a href="/index.html" class="page-brand">messy-by-jess_<span class="page-tagline">writer | maker</span></a><a href="/about.html" class="page-link about"{% if section == "about" %} aria-current="page"{% endif %}><span class="page-dot" aria-hidden="true"></span>about</a><a href="/projects.html" class="page-link projects"{% if section == "projects" %} aria-current="page"{% endif %}><span class="page-dot" aria-hidden="true"></span>projects</a><a href="/writing.html" class="page-link writing"{% if section == "writing" %} aria-current="page"{% endif %}><span class="page-dot" aria-hidden="true"></span>writing</a><a href="https://instagram.com/messybyjess" target="_blank" rel="noopener" class="page-link external">@messybyjess<span aria-hidden="true">↗</span></a><a href="https://github.com/messy-by-jess" target="_blank" rel="noopener" class="page-link external">github<span aria-hidden="true">↗</span></a></nav>
 <main class="page-main">{{ content }}</main>
 <p class="page-back"><a href="/index.html">← back home</a></p>
-</div>
+{% unless section == "about" %}<p class="page-foot"><a class="m-ext" href="https://instagram.com/messybyjess">@messybyjess ↗</a><a class="m-ext" href="https://github.com/messy-by-jess">github ↗</a></p>
+{% endunless %}</div>
 </div>
 <script>
 // Shrink the 1440px layout to fit narrower windows

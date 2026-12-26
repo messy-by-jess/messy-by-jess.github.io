@@ -26,11 +26,11 @@ a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3px}
 button.bk{position:fixed!important;left:auto!important;top:auto!important;right:24px!important;bottom:20px!important;z-index:50}
 
 /* Home page background: fills the whole window at any size */
-html.home{min-height:100%;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 64%,#D3F1E6 82%,#E2F6A8 100%)}
+html.home{min-height:100%;background:linear-gradient(180deg,#E2F6A8 0,#FFFFFF 165px,#FFFFFF 55%,#C9EEDF 100%)}
 .home body{background:none}
 
 /* Projects, writing and about pages */
-.page{width:100%;min-height:1100px;box-sizing:border-box;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 66%,#D3F1E6 84%,#E2F6A8 100%);color:#17303F;font-family:'IBM Plex Mono',monospace}
+.page{width:100%;min-height:max(1100px,100vh);box-sizing:border-box;background:linear-gradient(180deg,#E2F6A8 0,#FFFFFF 165px,#FFFFFF 55%,#C9EEDF 100%);color:#17303F;font-family:'IBM Plex Mono',monospace}
 .page-inner{max-width:1280px;margin:0 auto;padding:48px 0 60px}
 .page-nav{display:flex;align-items:center;gap:34px;height:74px;padding:0 40px;border-bottom:1px solid #C3D3C0}
 .page-brand{flex:1;font-size:21px;font-weight:700}

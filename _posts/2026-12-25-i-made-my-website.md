@@ -13,14 +13,14 @@ Hi, I'm Jess, a technical writer who builds small electronics after work. I want
 
 This site is where my writing and my builds live together. I'm into transparent electronics, so I made it look like a little gadget in a clear case. Retro, clean, and a bit Y2K.
 
-You can use the buttons, click the speaker and poke the ESP32. The gadget picture is AI-generated, and I had help from Claude to build the site.
+You can use the buttons, click the speaker, and poke the ESP32.
 
 ![A guide to the gadget: the screen picks a page, the ESP32 opens about me, the speaker plays a tune, and the buttons move and open](/images/posts/i-made-my-website/gadget-guide.jpg)
 {: .single-picture}
 
 ## How it got here
 
-What took the longest was making it look less cartoony. I changed the wires, the screws and the buttons more times than I'd like to admit.
+What took the longest was making it look less cartoony. I changed the wires, the screws, and the buttons multiple times to get to the final look.
 
 ![Try 1: an ESP32, a small screen, a speaker and a gamepad wired together on one green perfboard](/images/posts/i-made-my-website/try-1.jpg)
 ![Try 2: a tiny game console with a blue screen, a direction pad and A and B buttons](/images/posts/i-made-my-website/try-2.jpg)
@@ -40,7 +40,7 @@ Some part photos by [Adafruit](https://www.adafruit.com), from their [OLED](http
 
 ## What to expect
 
-Beginner projects, explained step by step. Some will work the first time, most won't. I'm not an expert, so if you know a better way, please tell me.
+Beginner projects, explained step by step. Some will work the first time, most won't. I'm not an expert, so if you know a better way, please share it with me. 😉
 
 Next up is an MP3 player using an ESP32! Until then, I'm on Instagram at [@messybyjess](https://instagram.com/messybyjess).
 

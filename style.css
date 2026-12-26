@@ -25,6 +25,10 @@ a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3px}
 .bk:active img{transform:translateY(3px) scale(.96)}
 button.bk{position:fixed!important;left:auto!important;top:auto!important;right:24px!important;bottom:20px!important;z-index:50}
 
+/* Site name: in the menu and on the gadget screen */
+.page-brand,.m-nav nav>a:first-child,.m-stage h1{font-family:'Space Mono','IBM Plex Mono',monospace}
+.page-tagline,.m-nav nav>a:first-child span{font-family:'IBM Plex Mono',monospace}
+
 /* Home page background: fills the whole window at any size */
 html.home{min-height:100%;background:linear-gradient(180deg,#E2F6A8 0,#FFFFFF 165px,#FFFFFF 55%,#C9EEDF 100%)}
 .home body{background:none}

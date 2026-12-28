@@ -1,0 +1,28 @@
+/* Day and night switch. One picture holds both states: off on top, on below */
+.mode{position:relative;flex:none;width:92px;height:36px;padding:0;border:0;background:url(/images/mode-switch.png) 0 0/92px 72px no-repeat;cursor:pointer}
+.mode::before{content:"";position:absolute;inset:-4px 0}
+.mode:active{transform:translateY(1px)}
+html.night .mode{background-position:0 -36px}
+.dev-night{display:none}
+@media (max-width:700px){
+.page-nav,.m-nav nav{position:relative}
+.page-nav .mode,.m-nav .mode{position:absolute;right:0;top:6px;width:82px;height:32px;background-size:82px 64px}
+html.night .mode{background-position:0 -32px}
+.page-tagline,.m-nav nav>a:first-child span{display:block;margin:2px 0 0!important}
+}
+
+/* Night: the stars are 1px square pixels, repeated every 700px */
+html.night{color-scheme:dark;background-color:#000000!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700' fill='%23fff' shape-rendering='crispEdges'%3E%3Cpath fill-opacity='0.95' d='M222 264h1v1h-1zM586 358h1v1h-1zM598 416h1v1h-1zM236 344h1v1h-1zM28 286h1v1h-1zM686 166h1v1h-1zM334 554h1v1h-1zM582 106h1v1h-1zM670 216h1v1h-1zM44 618h1v1h-1zM46 386h1v1h-1zM600 338h1v1h-1zM78 110h1v1h-1zM416 298h1v1h-1zM268 158h1v1h-1zM384 470h1v1h-1zM394 658h1v1h-1z'/%3E%3Cpath fill-opacity='0.75' d='M36 138h1v1h-1zM446 640h1v1h-1zM430 518h1v1h-1zM586 272h1v1h-1zM126 64h1v1h-1zM352 68h1v1h-1zM154 20h1v1h-1zM42 346h1v1h-1zM368 140h1v1h-1z'/%3E%3Cpath fill-opacity='0.55' d='M654 494h1v1h-1zM436 424h1v1h-1zM284 516h1v1h-1zM36 316h1v1h-1zM548 32h1v1h-1zM696 572h1v1h-1z'/%3E%3C/svg%3E")!important;background-size:700px 700px!important}
+html.night body,html.night .page{background:none}
+html.night #app>div{--ink:#FFFFFF!important;--muted:#B5B8BD!important;--rule:rgba(255,255,255,.3)!important}
+html.night .page{color:#FFFFFF}
+html.night :is(.page-tagline,.page-intro,.post-date,.page-back,.pinned-label,.page-soon){color:#B5B8BD}
+html.night :is(.page-nav,.post-row,.page-soon,.pinned){border-color:rgba(255,255,255,.3)}
+html.night a:hover{color:#8FA2FF}
+html.night .page-dot{border-color:#506070!important}
+html.night .bk span{color:#FFFFFF}
+html.night .post-body code{background:rgba(255,255,255,.14)}
+html.night .post-body :is(th,td){border-color:rgba(255,255,255,.3)}
+html.night .dev-day{display:none}
+html.night .dev-night{display:block;filter:brightness(.9)!important}
+html.night .m-dev{mix-blend-mode:normal!important}

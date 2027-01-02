@@ -1,7 +1,10 @@
 title: messy-by-jess
 description: jess, technical writer by day, electronics maker by night.
 url: https://messy-by-jess.github.io
-permalink: /:categories/:title.html
+permalink: /:categories/:title:output_ext
+# Lists every page in sitemap.xml so search engines can find them
+plugins:
+  - jekyll-sitemap
 # Publish posts dated "today" even when GitHub's clock is still on yesterday
 future: true
 defaults:

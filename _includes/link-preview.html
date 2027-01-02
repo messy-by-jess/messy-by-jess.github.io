@@ -4,3 +4,7 @@
 {%- if page.layout == 'post' %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.summary | default: site.description | jsonify }},"datePublished":{{ page.date | date: "%Y-%m-%d" | jsonify }},"image":{{ page.thumbnail | default: '/images/link-preview.jpg' | absolute_url | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"author":{"@type":"Person","name":"Jess","url":{{ '/about.html' | absolute_url | jsonify }}}}</script>
 {%- endif %}
+{%- if page.url == '/' or page.url == '/index.html' %}
+{% comment %} Proves to Google Search Console that this site is ours. Keep it. {% endcomment -%}
+<meta name="google-site-verification" content="m1ienD60C5O5F9qRfd9ECUgLmnHcipDphMs1cuo3CUM">
+{%- endif %}

@@ -84,7 +84,7 @@ html.home{min-height:100%;background:linear-gradient(180deg,#E2F6A8 0,#FFFFFF 16
 .led.pin .on{filter:drop-shadow(0 -3px 6px #FF7A45)}
 
 /* Pinned post on the home page */
-.pinned-list{position:absolute;left:810px;top:222px;width:550px}
+.pinned-list{position:absolute;left:680px;top:200px;width:680px}
 .pinned{min-height:165px;display:flex;align-items:center;gap:26px;box-sizing:border-box;border-bottom:1px solid rgba(23,48,63,.16)}
 .pinned>img{flex:0 0 120px;width:120px;height:auto;max-height:210px;object-fit:contain;filter:drop-shadow(4px 8px 7px rgba(20,45,60,.28))}
 .pinned-text{flex:1;display:flex;flex-direction:column}
@@ -210,3 +210,49 @@ html body{zoom:1!important}
 html.night .ig-card{border-color:rgba(255,255,255,.28);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 48%,rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 -1px rgba(255,255,255,.1)}
 html.night .ig-btn{background:#EDF2F4;color:#10181D}
 @media (max-width:700px){.ig-card{padding:20px 18px}.ig-btn{font-size:14px}}
+
+/* Opening animation on the home page, run by opening.js. If the script ever stops halfway, the layer hides after 8s */
+#opening{position:fixed;inset:0;z-index:2000;overflow:hidden;background:linear-gradient(180deg,#E2F6A8 0,#FFFFFF 165px,#FFFFFF 55%,#C9EEDF 100%);animation:op-stop 0s 8s forwards}
+#opening.leaving{opacity:0;transition:opacity .5s}
+/* The cord runs off the bottom of the screen. On very tall screens 26vh takes over, so it still reaches */
+.op-pic{--w:max(min(92vw,420px,58vh),26vh);position:absolute;left:50%;top:calc(46vh - var(--w)*.45);width:var(--w);aspect-ratio:1024/2600;margin-left:calc(var(--w)*-.467)}
+.op-pic :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+#opening.shown .op-pic :is(img,canvas){visibility:visible}
+.op-base,.op-lit{mix-blend-mode:multiply}
+.op-lit{opacity:0}
+.op-lever{transform-origin:45.4% 31.75%;transform:rotate(50deg) scaleX(1) rotate(-50deg)}
+/* Like a real toggle: it resists, slips back a touch, is pushed harder, then snaps over and settles. The snap is at 1.3s, and opening.js
+   makes the switch lean with it */
+.go .op-lever{animation:op-flip .7s .75s both}
+/* The lit picture replaces the unlit one, since two multiplied pictures would look too dark */
+.go .op-lit{animation:op-lit .2s 1.32s steps(1,end) forwards}
+.go .op-base{animation:op-unlit .2s 1.32s steps(1,end) forwards}
+/* The lights come on a touch too bright, then settle */
+.op-pic i{position:absolute;width:13%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:multiply;opacity:0;background:radial-gradient(circle,rgba(255,205,80,.14) 0,rgba(255,215,110,.06) 35%,rgba(255,222,130,0) 70%)}
+.go .op-pic i{animation:op-surge .55s 1.32s linear}
+.op-text{position:absolute;left:46.7%;top:calc(var(--w)*.045);transform:translate(-50%,-100%);margin:0;white-space:pre;font:500 max(13px,calc(var(--w)*.031))/1.5 'IBM Plex Mono',monospace;color:#17303F}
+.op-text::after{content:"";display:inline-block;width:1ch;height:1.15em;margin-right:-1ch;vertical-align:text-bottom;background:currentColor}
+/* Loading line: fills while the text types, waits for the switch, then runs to the end as the lights come on */
+.op-load{position:absolute;left:46.7%;top:calc(var(--w)*.075);width:max(180px,calc(var(--w)*.43));height:1px;transform:translateX(-50%);background:rgba(23,48,63,.18)}
+.op-load::before{content:"";position:absolute;inset:0;background:#17303F;transform:scaleX(0);transform-origin:0 50%}
+.go .op-load::before{animation:op-load 1.8s linear both}
+@keyframes op-load{34%{transform:scaleX(.42)}73%{transform:scaleX(.5);animation-timing-function:ease-out}100%{transform:scaleX(1)}}
+@keyframes op-flip{0%{transform:rotate(50deg) scaleX(1) rotate(-50deg);animation-timing-function:ease-out}24%{transform:rotate(50deg) scaleX(.87) rotate(-50deg);animation-timing-function:linear}36%{transform:rotate(50deg) scaleX(.85) rotate(-50deg);animation-timing-function:ease-in-out}46%{transform:rotate(50deg) scaleX(.9) rotate(-50deg);animation-timing-function:ease-in}73%{transform:rotate(50deg) scaleX(.62) rotate(-50deg);animation-timing-function:linear}80%{transform:rotate(50deg) scaleX(-1.14) rotate(-50deg);animation-timing-function:ease-out}87%{transform:rotate(50deg) scaleX(-.93) rotate(-50deg);animation-timing-function:ease-in-out}94%{transform:rotate(50deg) scaleX(-1.03) rotate(-50deg);animation-timing-function:ease-out}100%{transform:rotate(50deg) scaleX(-1) rotate(-50deg)}}
+@keyframes op-surge{0%{opacity:.8}12%{opacity:.8}13%,25%{opacity:0}26%{opacity:1}100%{opacity:0}}
+@keyframes op-lit{0%{opacity:1}35%{opacity:0}70%,100%{opacity:1}}
+@keyframes op-unlit{0%{opacity:0}35%{opacity:1}70%,100%{opacity:0}}
+@keyframes op-stop{to{visibility:hidden}}
+
+/* After the opening, the home page powers on: gadget, its screen, the menu and its lights, then the rest */
+.op-wake .m-dev{animation:op-show .45s .25s both}
+.op-wake .eink{animation:op-eink .9s steps(1,end) .65s both}
+.op-wake .m-nav{animation:op-show .3s 1.05s both}
+.op-wake .page-dot{animation:op-dot .6s 1.15s both}
+.op-wake a:nth-of-type(3) .page-dot{--on:#16A86B;animation-delay:1.27s}
+.op-wake a:nth-of-type(4) .page-dot{--on:#8A4FD8;animation-delay:1.39s}
+.op-wake :is(.pinned-list,.m-projects,.m-writing,.m-foot,.m-top){animation:op-show .3s 1.3s both}
+/* The screen has flashed once already, so it does not flash again when the wake-up ends */
+.op-awake .eink{animation:none}
+@keyframes op-show{from{opacity:0}}
+@keyframes op-dot{0%{background-color:#A4ABB2;box-shadow:none}25%,60%{background-color:var(--on,#3D5AFE);box-shadow:0 0 8px 4px var(--on,#3D5AFE)}}
+@keyframes op-eink{0%{opacity:1;background:#D3D5CD}20%{opacity:1;background:#1F211D}38%{opacity:1;background:#D3D5CD}58%{opacity:1;background:#3A3C36}74%{opacity:.82;background:#D3D5CD}88%{opacity:.35;background:#D3D5CD}100%{opacity:0;background:#D3D5CD}}
